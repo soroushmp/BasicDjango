@@ -1,6 +1,11 @@
 from django.contrib import admin
 
-from main.models import Category, Topic
+from main.models import (
+    Category,
+    Topic,
+    Comment,
+)
 
 admin.site.register(Category)
 admin.site.register(Topic)
+admin.site.register(Comment)

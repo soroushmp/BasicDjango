@@ -38,13 +38,15 @@
         {% else %}
             <p class="muted comments-empty">No comments yet. Be the first to share a thought.</p>
         {% endif %}
-        {% if request.user.is_authenticated %}
+        {% if form %}
             <form class="comment-form" method="POST" action="{% url 'topic' pk=topic.id %}">
                 {% csrf_token %}
-                <label class="comment-form-label" for="comment-text">Add a comment</label>
-                <textarea class="comment-input" name="text" id="comment-text" rows="4" required maxlength="2000" placeholder="Share what you learned…"></textarea>
+                <label class="comment-form-label" for="{{ form.text.id_for_label }}">Add a comment</label>
+                {{ form.text }}
+                {% for error in form.text.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
                 <button class="button" type="submit">Post comment</button>
             </form>
+{#            {{ form.as_div }}#}
         {% else %}
             <p class="muted comments-login">Sign in to join the conversation.</p>
         {% endif %}

@@ -627,6 +627,7 @@ h3 { font-size: var(--text-lg); }
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: var(--radius);
+    margin-bottom: var(--space-12);
 }
 
 .comment-list {
@@ -718,6 +719,11 @@ h3 { font-size: var(--text-lg); }
 }
 
 .comment-input::placeholder { color: var(--muted); }
+
+.form-error {
+    color: var(--danger);
+    font-size: var(--text-sm);
+}
 
 .comments-login {
     padding: var(--space-4);
