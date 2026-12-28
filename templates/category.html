@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+
+{% block contents %}
+    <ul>
+        {% for topic in topic_list %}
+            <li><a href="{% url 'topic' pk=topic.id %}">{{ forloop.counter }}- {{ topic.title }}</a></li>
+        {% endfor %}
+    </ul>
+{% endblock %}

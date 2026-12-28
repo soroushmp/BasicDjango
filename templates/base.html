@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home Page</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<div class="custom">
+    <div class="wrapper1">
+        <a href="{% url 'homepage' %}">Home Page</a>
+        <a href="{% url 'category_list' %}">Category List</a>
+        {% if request.user.is_superuser %}
+            <a href="{% url 'admin:index' %}">Admin Panel</a>
+        {% endif %}
+    </div>
+    {% block contents %}
+    {% endblock %}
+</div>
+</body>
+</html>

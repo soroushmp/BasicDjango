@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load humanize %}
+{% block contents %}
+    <p><b>{{ topic.title }}</b></p>
+    <br>
+    <div id="topic-text">
+        {{ topic.content }}
+    </div>
+    <p>
+        {{ topic.create_time|date:'Y-m-d H:m' }}
+        <br>
+        {{ topic.update_time|date:'Y-m-d H:m' }}
+    </p>
+{% endblock %}

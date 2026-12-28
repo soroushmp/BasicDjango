@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block contents %}
+    <STRONG>
+        {{ page_data.message }}
+    </STRONG>
+
+    <div>
+        {% if request.user.is_superuser %}
+            <ul>
+                {% for user in page_data.users_list %}
+                    <li>{{ forloop.counter }}- {{ user.username }}:
+                        {% if user.get_full_name %}{{ user.get_full_name }}{% else %}Random User{% endif %}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+{% endblock %}
