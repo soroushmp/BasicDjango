@@ -14,6 +14,42 @@
         <div id="topic-text" class="prose">
             {% if topic.content %}{{ topic.content|linebreaks }}{% else %}<p class="muted">Content for this topic is coming soon.</p>{% endif %}
         </div>
+{#   Start Comment Section     #}
+    <section class="comments" aria-labelledby="comments-title">
+        <div class="section-heading">
+            <h2 id="comments-title">Comments</h2>
+            <span class="muted">{{ topic.comments.count }} comment{{ topic.comments.count|pluralize }}</span>
+        </div>
+        {% if topic.comments.count %}
+            <ul class="comment-list" role="list">
+                {% for comment in topic.comments.all %}
+                    <li class="comment">
+                        <span class="comment-avatar" aria-hidden="true">{{ comment.user.username|first|upper }}</span>
+                        <div class="comment-body">
+                            <p class="comment-meta">
+                                <span class="comment-author">{{ comment.user.username }}</span>
+                                <time datetime="{{ comment.create_time|date:'c' }}">{{ comment.create_time|date:'M j, Y · H:i' }}</time>
+                            </p>
+                            <div class="comment-text">{{ comment.text|linebreaks }}</div>
+                        </div>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="muted comments-empty">No comments yet. Be the first to share a thought.</p>
+        {% endif %}
+        {% if request.user.is_authenticated %}
+            <form class="comment-form" method="POST" action="{% url 'topic' pk=topic.id %}">
+                {% csrf_token %}
+                <label class="comment-form-label" for="comment-text">Add a comment</label>
+                <textarea class="comment-input" name="text" id="comment-text" rows="4" required maxlength="2000" placeholder="Share what you learned…"></textarea>
+                <button class="button" type="submit">Post comment</button>
+            </form>
+        {% else %}
+            <p class="muted comments-login">Sign in to join the conversation.</p>
+        {% endif %}
+    </section>
+{#   End Comment Section     #}
         <footer class="article-footer">
             <p class="muted">Keep your curiosity going.</p>
             <a class="text-link" href="{% url 'category' pk=topic.category_id %}"><span aria-hidden="true">←</span> More in {{ topic.category.name }}</a>
