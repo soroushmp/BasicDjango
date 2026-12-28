@@ -1,9 +1,27 @@
 {% extends 'base.html' %}
-
+{% block title %}{{ category.name }}{% endblock %}
+{% block breadcrumbs %}{% include 'includes/breadcrumbs.html' with current=category.name category=category only %}{% endblock %}
 {% block contents %}
-    <ul>
-        {% for topic in topic_list %}
-            <li><a href="{% url 'topic' pk=topic.id %}">{{ forloop.counter }}- {{ topic.title }}</a></li>
-        {% endfor %}
-    </ul>
+    <header class="page-heading">
+        <p class="eyebrow">Category</p>
+        <h1>{{ category.name }}</h1>
+        <p class="lead">A closer look, one topic at a time. Choose where to begin.</p>
+    </header>
+    {% if topic_list %}
+        <div class="section-heading"><h2>Topics to explore</h2><span class="muted">{{ topic_list|length }} topic{{ topic_list|length|pluralize }}</span></div>
+        <ul class="topic-list" role="list">
+            {% for topic in topic_list %}
+                <li>
+                    <a class="topic-row" href="{% url 'topic' pk=topic.id %}">
+                        <span class="row-index" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                        <div class="topic-summary"><h3>{{ topic.title }}</h3><p>{{ topic.content|truncatewords:24 }}</p></div>
+                        <span class="row-arrow" aria-hidden="true">↗</span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {% url 'category_list' as categories_url %}
+        {% include 'includes/empty_state.html' with title='More to discover soon.' text='There are no topics in this category yet. Explore another category while this one grows.' link_url=categories_url link_label='Browse other categories' only %}
+    {% endif %}
 {% endblock %}

@@ -1,10 +1,27 @@
 {% extends 'base.html' %}
-
-
+{% block title %}Categories{% endblock %}
+{% block breadcrumbs %}{% include 'includes/breadcrumbs.html' with current='Categories' only %}{% endblock %}
 {% block contents %}
-    <ul>
-        {% for category in category_list %}
-            <li><a href="{% url 'category' pk=category.id %}">{{ category.name }}</a></li>
-        {% endfor %}
-    </ul>
+    <header class="page-heading">
+        <p class="eyebrow">Explore the library</p>
+        <h1>Follow your curiosity.</h1>
+        <p class="lead">Browse categories and find your next topic to explore.</p>
+    </header>
+    {% if category_list %}
+        <div class="section-heading"><h2>All categories</h2><span class="muted">{{ category_list|length }} categor{{ category_list|length|pluralize:'y,ies' }}</span></div>
+        <ul class="category-grid" role="list">
+            {% for category in category_list %}
+                <li>
+                    <a class="category-card" href="{% url 'category' pk=category.id %}">
+                        <span class="card-index" aria-hidden="true">{% if forloop.counter < 10 %}0{% endif %}{{ forloop.counter }}</span>
+                        <h3>{{ category.name }}</h3>
+                        <span class="card-action">Explore topics <span aria-hidden="true">↗</span></span>
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        {% url 'homepage' as home_url %}
+        {% include 'includes/empty_state.html' with title='The library is taking shape.' text='No categories have been added yet. Check back soon for something new to explore.' link_url=home_url link_label='Back to home' only %}
+    {% endif %}
 {% endblock %}

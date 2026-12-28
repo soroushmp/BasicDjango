@@ -1,22 +1,79 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <title>Home Page</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore categories, discover topics, and make room for learning.">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Knowledge Library">
+    <meta property="og:description" content="Explore categories, discover topics, and make room for learning.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Knowledge Library">
+    <meta name="twitter:description" content="Explore categories, discover topics, and make room for learning.">
+    <title>{% block title %}Home{% endblock %} · Knowledge Library</title>
+    <link rel="icon" href="{% static 'css/favicon.svg' %}" type="image/svg+xml">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    {% block extra_css %}{% endblock %}
+    <script>
+        // Theme: saved choice wins, else system preference. Set before paint to avoid flash.
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var theme = saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
 </head>
 <body>
-<div class="custom">
-    <div class="wrapper1">
-        <a href="{% url 'homepage' %}">Home Page</a>
-        <a href="{% url 'category_list' %}">Category List</a>
-        {% if request.user.is_superuser %}
-            <a href="{% url 'admin:index' %}">Admin Panel</a>
-        {% endif %}
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="site-header">
+    <div class="container header-inner">
+        <a class="brand" href="{% url 'homepage' %}" aria-label="Knowledge Library home">
+            <span class="brand-mark" aria-hidden="true">kl.</span>
+            <span>Knowledge Library</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            {% with current=request.resolver_match.url_name %}
+                <a href="{% url 'homepage' %}"{% if current == 'homepage' %} aria-current="page"{% endif %}>Home</a>
+                <a href="{% url 'category_list' %}"{% if current == 'category_list' %} aria-current="page"{% elif current == 'category' or current == 'topic' %} class="nav-section"{% endif %}>Categories</a>
+            {% endwith %}
+            {% if request.user.is_superuser %}
+                <a class="nav-admin" href="{% url 'admin:index' %}">Admin panel <span aria-hidden="true">↗</span></a>
+            {% endif %}
+            <button class="theme-toggle" type="button" aria-label="Toggle color theme" onclick="toggleTheme()">
+                <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+            </button>
+        </nav>
     </div>
+</header>
+<main id="main-content" class="container main-content" tabindex="-1">
+    {% if messages %}
+        <div class="messages" aria-label="Notifications">
+            {% for message in messages %}
+                <div class="notice{% if message.level >= 30 %} notice-warning{% endif %}" role="{% if message.level >= 30 %}alert{% else %}status{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+    {% block breadcrumbs %}{% endblock %}
     {% block contents %}
     {% endblock %}
-</div>
+</main>
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <span>Knowledge Library</span>
+        <span>A little knowledge, well organized.</span>
+    </div>
+</footer>
+{% block extra_js %}
+<script>
+    function toggleTheme() {
+        var current = document.documentElement.dataset.theme;
+        var next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
+    }
+</script>
+{% endblock %}
 </body>
 </html>

@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+{% block contents %}
+    <header class="page-heading">
+        <p class="eyebrow">Error 404</p>
+        <h1>This page is out of reach.</h1>
+        <p class="lead">It may have moved or no longer exist. There is still plenty to explore.</p>
+        <a class="button" href="{% url 'category_list' %}">Browse categories <span aria-hidden="true">↗</span></a>
+    </header>
+{% endblock %}

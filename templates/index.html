@@ -1,19 +1,37 @@
 {% extends 'base.html' %}
-{% load static %}
-
+{% block title %}Home{% endblock %}
 {% block contents %}
-    <STRONG>
-        {{ page_data.message }}
-    </STRONG>
-
-    <div>
-        {% if request.user.is_superuser %}
-            <ul>
+    <section class="home-intro" aria-labelledby="home-title">
+        <div>
+            <p class="eyebrow">A place to keep learning</p>
+            <h1 id="home-title">Good things start<br>with curiosity.</h1>
+            <p class="greeting">{{ page_data.message }}</p>
+            <p class="lead">Find a subject that interests you. Explore its topics. Take something new with you.</p>
+            <a class="button" href="{% url 'category_list' %}">Browse categories <span aria-hidden="true">↗</span></a>
+        </div>
+        <aside class="reading-path" aria-labelledby="reading-path-title">
+            <p class="eyebrow">One topic at a time</p>
+            <h2 id="reading-path-title">Your next discovery</h2>
+            <ol class="steps">
+                <li><span class="step-number" aria-hidden="true">01</span><div><h3>Choose a category</h3><p>Start with a subject you want to explore.</p></div></li>
+                <li><span class="step-number" aria-hidden="true">02</span><div><h3>Find your topic</h3><p>Follow your interests, at your own pace.</p></div></li>
+                <li><span class="step-number" aria-hidden="true">03</span><div><h3>Make time to read</h3><p>A focused space for the details that matter.</p></div></li>
+            </ol>
+        </aside>
+    </section>
+    {% if request.user.is_superuser %}
+        <section class="admin-section" aria-labelledby="users-title">
+            <div class="section-heading">
+                <div><p class="eyebrow">Administration · Only visible to superusers</p><h2 id="users-title">Library users</h2></div>
+                <a class="text-link" href="{% url 'admin:auth_user_changelist' %}">Manage users <span aria-hidden="true">↗</span></a>
+            </div>
+            <ul class="user-list" role="list">
                 {% for user in page_data.users_list %}
-                    <li>{{ forloop.counter }}- {{ user.username }}:
-                        {% if user.get_full_name %}{{ user.get_full_name }}{% else %}Random User{% endif %}</li>
+                    <li><span>{{ user.username }}</span><span class="muted">{{ user.get_full_name|default:'Name not provided' }}</span></li>
+                {% empty %}
+                    <li>No users yet.</li>
                 {% endfor %}
             </ul>
-        {% endif %}
-    </div>
+        </section>
+    {% endif %}
 {% endblock %}

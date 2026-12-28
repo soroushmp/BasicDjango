@@ -1,0 +1,8 @@
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol role="list">
+        <li><a href="{% url 'homepage' %}">Home</a></li>
+        {% if category or topic %}<li><a href="{% url 'category_list' %}">Categories</a></li>{% endif %}
+        {% if topic %}<li><a href="{% url 'category' pk=topic.category_id %}">{{ topic.category.name }}</a></li>{% endif %}
+        <li><span aria-current="page">{{ current }}</span></li>
+    </ol>
+</nav>
